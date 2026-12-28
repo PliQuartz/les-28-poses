@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Les 28 poses · PliQuartz</title>
+<style>
+:root{
+  --paper:#f5f2e9; --ink:#102f35; --muted:#486267; --hair:#c5cec6;
+  --green:#066858; --soft:#d1e5db; --copper:#b04321; --amber:#ffad65;
+  --plate:#0d313a; --ivory:#fbf7eb;
+  font:16px/1.5 "Segoe UI",system-ui,sans-serif; color:var(--ink); background:var(--paper)
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure,fieldset{margin:0}
+body{padding:0 clamp(18px,5vw,90px) 40px;font-variant-numeric:tabular-nums}
+.wrap{max-width:1190px;margin:auto}
+button,input{font:inherit;color:inherit;cursor:pointer}
+button{background:none;border:0;padding:0;min-height:44px;touch-action:manipulation}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #2878be;outline-offset:4px}
+button:hover{filter:brightness(.94)}
+button:active{transform:translateY(1px)}
+svg{display:block;flex-shrink:0}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
+header,header>div,header a,.headrow,.transport,.keys,.ghost,.counter,.stat,.cta,.foot{display:flex;align-items:center}
+header{justify-content:space-between;height:76px;border-bottom:1px solid var(--hair)}
+header>div{gap:10px}
+.logo{width:32px;color:var(--green)}
+.wordmark{font-size:19px;font-weight:700;letter-spacing:-.04em}
+.label{border-left:1px solid #aabbaf;padding-left:18px;margin-left:10px}
+.label,.mono,.counter,.tiny,.foot{font:600 12px/1.4 "Cascadia Mono",Consolas,monospace;letter-spacing:.055em;text-transform:uppercase}
+.label,.tiny,.foot{color:var(--muted)}
+header a{font-size:14px;font-weight:600;text-decoration:none;gap:9px;min-height:44px}
+header a:hover{text-decoration:underline}
+.lab{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);grid-template-areas:"stage lead" "stage tools";column-gap:clamp(36px,5vw,84px);align-items:center;grid-template-rows:auto auto;padding:clamp(25px,4vh,48px) 0}
+.lead{grid-area:lead;align-self:end}
+h1{font:normal clamp(50px,5.6vw,84px)/1 Georgia,"Times New Roman",serif;letter-spacing:-.04em;margin:0 0 16px}
+h1 em{font-style:italic;color:var(--green)}
+.lead p{font-size:clamp(16px,1.31vw,19px);line-height:1.5;max-width:53ch;text-wrap:pretty}
+.stage{grid-area:stage;background:var(--plate);border-radius:18px;overflow:hidden;color:var(--ivory);box-shadow:0 4px 8px #1535300b}
+#plate{width:100%;max-height:625px;aspect-ratio:560/520}
+.transport{background:#092a32;min-height:72px;padding:10px clamp(12px,1.6vw,23px);gap:10px;justify-content:space-between}
+.keys{gap:2px}
+.iconbtn{display:grid;place-items:center;width:44px;height:44px;border-radius:50%}
+.iconbtn:hover{background:#24515a}
+.play{background:#e3f3e9;color:#062f39}
+.play:hover{background:#bde6d6}
+.transport button:focus-visible,.transport input:focus-visible{outline-color:#ffe880}
+.counter{gap:7px;font-size:13px;letter-spacing:.025em;text-transform:none}
+.counter .dim{color:#b5d1ce}
+#mini{display:none}
+.ghost{cursor:pointer;gap:8px;font-size:13px;line-height:1.2;min-height:44px}
+.ghost input{accent-color:#a4e2cf;width:17px;height:17px;margin:0}
+.ghost svg{color:#d7ece6}
+.tools{grid-area:tools;align-self:start;min-width:0;margin-top:24px}
+.options{background:#e5e9df;border-radius:10px;padding:4px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.options button{font-size:15px;line-height:1.15;border-radius:7px;font-weight:600;padding:6px 4px;text-wrap:balance;letter-spacing:-.015em}
+.options button[aria-pressed=true]{background:var(--ivory);box-shadow:0 1px 4px #172b2830;color:var(--green)}
+.options button[aria-pressed=true]::before{content:"";display:inline-block;background:currentColor;width:7px;height:7px;border-radius:50%;margin:0 7px 2px 0}
+.options button:not([aria-pressed=true]):hover{background:#ffffff59}
+.headrow{justify-content:space-between;gap:10px}
+.scrub{margin:23px 0 0}
+.scrub label{font-size:15px;font-weight:600}
+#percent{font-size:15px;letter-spacing:0;color:var(--green)}
+.track{position:relative;height:42px;display:flex;align-items:center}
+.track:before{content:"";position:absolute;left:50%;height:17px;top:50%;transform:translate(-50%,-50%);width:1px;background:#79958c}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;position:relative;margin:0;height:42px;background:none;--pct:0%}
+input[type=range]::-webkit-slider-runnable-track{border-radius:3px;background:linear-gradient(to right,var(--green) var(--pct),#bfd0c6 var(--pct));height:5px}
+input[type=range]::-moz-range-track{border-radius:3px;background:linear-gradient(to right,var(--green) var(--pct),#bfd0c6 var(--pct));height:5px}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;margin-top:-8px;border-radius:50%;width:21px;height:21px;background:var(--paper);border:6px solid var(--green);box-shadow:0 1px 3px #052a2430}
+input[type=range]::-moz-range-thumb{border-radius:50%;width:10px;height:10px;background:var(--paper);border:6px solid var(--green)}
+.cta{gap:12px;justify-content:center;min-height:50px;width:100%;background:var(--green);color:white;font-size:16px;font-weight:600;border-radius:9px;margin-top:3px}
+.cta:hover{background:#035445}
+.reading{margin-top:25px;padding-top:18px;border-top:1px solid var(--hair)}
+.stat{justify-content:space-between;gap:12px;align-items:start}
+#measure{font:500 clamp(34px,3.4vw,49px)/1.12 Georgia,"Times New Roman",serif;letter-spacing:-.04em;margin-top:3px;white-space:nowrap}
+[data-changed="yes"] #measure{color:var(--copper)}
+#verdict{flex:1;max-width:28ch;min-height:4.2em;font-size:15px;line-height:1.4;text-wrap:pretty}
+.metrics{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:15px}
+.metric{text-align:center;display:grid;gap:6px}
+.metric b,.metric span{font:600 13px/1.1 "Cascadia Mono",Consolas,monospace}
+.metric b{color:var(--muted);letter-spacing:.04em}
+.metric span{letter-spacing:-.035em}
+.metric i{display:block;position:relative;height:5px;border-radius:5px;background:#d4ded3}
+.metric i:before{content:"";display:block;background:#548378;width:var(--len);height:100%;border-radius:inherit}
+.metric.changed i:before{background:var(--copper)}
+.metric.changed span,.metric.changed b{color:var(--copper)}
+.metric i:after{content:"";height:11px;position:absolute;top:-3px;left:90.909%;width:1px;background:var(--ink)}
+.basis{font-size:13px;color:var(--muted);margin:13px 0 0}
+.foot{border-top:1px solid var(--hair);justify-content:space-between;gap:10px;padding:16px 0}
+.explain{border-top:1px solid var(--hair);padding:0}
+.explain summary{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 0;font-size:18px;font-weight:600;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:26px;font-weight:400;line-height:1}
+details[open] summary:after{content:"−"}
+.notes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:36px;padding:6px 0 26px}
+.notes h2{font-size:17px;margin:0 0 7px}
+.notes p{font-size:15px;line-height:1.6}
+.notes p+p{margin-top:9px}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+[hidden]{display:none!important}
+@media(min-width:960px) and (max-height:800px){
+ header{height:62px}.lab{padding:22px 0}.wrap{max-width:1120px}#plate{height:min(66vh,520px);min-height:423px;aspect-ratio:auto}
+ .transport{min-height:62px;padding-block:8px}.tools{margin-top:17px}.scrub{margin-top:14px}.reading{margin-top:19px;padding-top:15px}
+ .lead p{font-size:16px}h1{font-size:clamp(54px,5vw,74px);margin-bottom:11px}
+}
+@media(max-width:1060px){
+ body{padding-inline:3.5vw}.lab{column-gap:30px}.transport{gap:6px;padding-inline:10px}.ghost svg{display:none}
+ .counter{font-size:12px}.options button{font-size:14px}.stat{gap:14px}#verdict{font-size:14px}
+}
+@media(max-width:900px){
+ .wrap{max-width:620px}body{padding-inline:clamp(15px,4vw,34px)}header{height:62px}
+ .lab{grid-template-columns:1fr;grid-template-areas:"lead" "stage" "tools";padding:24px 0;gap:19px}
+ h1{font-size:clamp(43px,9.5vw,61px);margin-bottom:10px}.lead p{max-width:62ch;font-size:16px}
+ .stage{border-radius:13px}.transport{min-height:59px;padding:7px 12px}.ghost svg{display:block}
+ .tools{margin:0}.scrub{margin-top:17px}.reading{margin-top:20px}.notes{grid-template-columns:1fr;gap:20px}
+ .stat{justify-content:flex-start;gap:30px}#verdict{max-width:none}.counter{font-size:13px}
+ .counter{display:grid;grid-template-columns:auto auto;gap:0 6px;justify-items:center}
+ #mini{display:block;grid-column:1/-1;color:#acf4db}
+ #mini.changed{color:var(--amber)}
+}
+@media(max-width:570px){
+ .label,.ghost svg{display:none}.wordmark{font-size:18px}.logo{width:28px}
+ .lab{padding-top:18px;gap:15px}.lead p{font-size:15px}.transport{padding-inline:8px}
+ .ghost{gap:5px;font-size:12px}.counter{font-size:12px;gap:4px}.keys{gap:0}.play{scale:.9}
+ .options button{font-size:13px}.options button[aria-pressed=true]{text-decoration:underline;text-underline-offset:4px}
+ .options button[aria-pressed=true]::before{display:none}
+ .stat{gap:16px}.metric span,.metric b{font-size:12px}.metric i{height:4px}.foot{font-size:11px}
+ .scrub label{font-size:14px}.notes p{font-size:15px}.tiny{font-size:11px}
+ #studs{font-size:18.5px}#studs text{transform:translateY(1px)}
+}
+@media(max-width:390px){
+ .counter .dim{display:none}.counter{grid-template-columns:1fr;gap:0}.metrics{gap:3px}.metric span{font-size:11px}
+ .transport{gap:3px;padding-inline:3px}.ghost{padding-right:6px}
+ .stat{display:block}#verdict{margin-top:8px;min-height:2.8em}#measure{font-size:37px}
+ .scrub label,#percent{font-size:13px}.lead p{line-height:1.4}
+ .foot{display:block}.foot span{display:block;margin-top:5px}
+}
+html:lang(fr) [lang="en"]:not(#langue),html:lang(en) [lang="fr"]:not(#langue){display:none}
+#langue{min-height:44px;min-width:44px;font:600 13px/1 system-ui,sans-serif;color:var(--green);text-decoration:underline;text-underline-offset:4px}
+header .actions{gap:16px}
+@media(max-width:660px){.label{display:none}}
+@media(max-width:390px){
+ header .actions{gap:2px}header a{font-size:13px;gap:4px}header a svg{display:none}
+ header>div{gap:6px}.wordmark{font-size:16px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <svg class="logo" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+      <circle cx="18" cy="18" r="16"/><path d="M18 2 30.51 8 33.6 21.56 24.94 32.42 11.06 32.42 2.4 21.56 5.49 8Z"/>
+      <path d="M18 18 5.49 8 24.94 32.42 30.51 8 2.4 21.56 33.6 21.56 5.49 8 11.06 32.42 30.51 8M18 2V18" stroke-width="1.25"/>
+    </svg>
+    <span class="wordmark">PliQuartz</span>
+    <span class="label"><span lang="fr">Études de mouvement</span><span lang="en">Motion studies</span></span>
+  </div>
+  <div class="actions">
+    <button id="langue" type="button" lang="en" aria-label="Switch to English">EN</button>
+    <a id="proofLink" href="#principe"><span lang="fr">Voir le principe</span><span lang="en">How it works</span><svg width="17" height="17" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="M4 4 16 16 M5 16H16V5"/></svg></a>
+  </div>
+</header>
+<main>
+<div class="lab">
+  <div class="lead">
+    <h1><span lang="fr">Les <em>28</em> poses</span><span lang="en"><em>28</em> frames</span></h1>
+    <p><span lang="fr">Sept points glissent sur des rails droits. On les photographie chaque fois que l’un atteint le centre ou une extrémité. Ces 28 images prouvent-elles que la plaque est rigide&nbsp;?</span><span lang="en">Seven points slide along straight tracks. A camera fires every time one of them reaches the centre or an end. Do these 28 frames prove that the plate is rigid?</span></p>
+  </div>
+  <figure class="stage">
+    <svg id="plate" role="img" aria-labelledby="plateTitle plateDesc" viewBox="0 0 560 520">
+      <title id="plateTitle">Sept curseurs reliés sur des glissières droites</title>
+      <desc id="plateDesc">Le polygone est dessiné à partir des positions sur les rails. Son modèle rigide apparaît en pointillé.</desc>
+      <defs>
+        <radialGradient id="patina" cx="48%" cy="46%" r="63%">
+          <stop offset="0" stop-color="#19525b"/><stop offset=".72" stop-color="#103b44"/><stop offset="1" stop-color="#0d313a"/>
+        </radialGradient>
+        <linearGradient id="face" x1="0" y1="0" x2="1" y2="1">
+          <stop stop-color="#84f7d0" stop-opacity=".28"/><stop offset="1" stop-color="#57ceb6" stop-opacity=".12"/>
+        </linearGradient>
+        <linearGradient id="stud" x1="0" y1="0" x2="0" y2="1">
+          <stop stop-color="#fffff1"/><stop offset=".88" stop-color="#e7e8d6"/><stop offset="1" stop-color="#a3bcac"/>
+        </linearGradient>
+        <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1">
+          <stop stop-color="#ffe8b3"/><stop offset=".8" stop-color="#ffb873"/><stop offset="1" stop-color="#d98a53"/>
+        </linearGradient>
+        <pattern id="stipples" width="12" height="12" patternUnits="userSpaceOnUse">
+          <circle cx="6" cy="6" r=".65" fill="#76b6b3" opacity=".22"/>
+        </pattern>
+        <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+          <line x1="0" y1="0" x2="0" y2="6" stroke="#bdfcea" stroke-width="1.15" opacity=".21"/>
+        </pattern>
+        <g id="rail">
+          <path d="M-199 0H199" stroke="#749795" stroke-opacity=".56" stroke-width="8" stroke-linecap="round"/>
+          <path d="M-199 0H199" stroke="#06272f" stroke-width="6.3" stroke-linecap="round"/>
+          <path d="M-199 0H199" stroke="#5f9e98" stroke-opacity=".42" stroke-width="1.2" stroke-dasharray="1 8" stroke-linecap="round"/>
+          <path d="M-192 -6.8v13.6M192 -6.8v13.6" stroke="#c5d5bd" stroke-width="1.2" opacity=".88"/>
+        </g>
+        <g id="screw" stroke="#63868a" stroke-width="1.3">
+          <circle r="6" fill="#0b2b33"/><path d="M-3.2 3.2 3.2-3.2"/>
+        </g>
+      </defs>
+      <rect x="-280" y="-240" width="1120" height="1000" fill="url(#patina)"/>
+      <rect x="-280" y="-240" width="1120" height="1000" fill="url(#stipples)"/>
+      <g transform="translate(280 260)">
+        <use href="#screw" x="-253" y="-233"/><use href="#screw" x="253" y="-233"/>
+        <use href="#screw" x="-253" y="233"/><use href="#screw" x="253" y="233"/>
+        <g fill="none" stroke="#8ebabc">
+          <circle r="237" stroke-opacity=".38"/><circle r="211" stroke-opacity=".34"/>
+          <circle r="192" stroke-dasharray="2 4" stroke-opacity=".50"/>
+          <circle r="96" stroke-dasharray="2 5" stroke-opacity=".44"/>
+        </g>
+        <g id="ticks"></g>
+        <g id="tracks"></g>
+        <circle r="6" fill="#062b31" stroke="#b4c8b2" stroke-width="1.3"/>
+        <path d="M-3 0H3M0 -3V3" stroke="#b4c8b2" stroke-width="1.3"/>
+        <polygon id="fill" fill="url(#face)"/>
+        <polygon id="shading" fill="url(#hatch)"/>
+        <g id="template">
+          <polygon id="ideal" stroke="#faf2d8" stroke-opacity=".92" stroke-width="2.1" stroke-dasharray="6 5" fill="none"/>
+          <g id="ghostpins" fill="none" stroke="#faf2d8" stroke-dasharray="2 2" stroke-width="1.35"></g>
+        </g>
+        <g id="sides" stroke-linecap="round" stroke-linejoin="round"></g>
+        <g id="studs" font-family="Segoe UI, sans-serif" font-weight="700" font-size="15" text-anchor="middle" fill="#072f36"></g>
+        <g id="hand" fill="#ffbd79">
+          <path d="M-7 -246h14l-7 11Z"/><circle r="3.7" cy="-229"/>
+        </g>
+      </g>
+    </svg>
+    <figcaption class="transport">
+      <div class="keys">
+        <button id="back" type="button" class="iconbtn" aria-label="Pose précédente, même décalage" title="Pose précédente">
+          <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3v14m11-14-8 7 8 7"/></svg>
+        </button>
+        <button id="play" type="button" class="iconbtn play" aria-label="Lire un tour" title="Lire un tour">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path id="playIcon" d="M5 2.5v15L17 10Z"/></svg>
+        </button>
+        <button id="next" type="button" class="iconbtn" aria-label="Pose suivante, même décalage" title="Pose suivante">
+          <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3v14M4 3l8 7-8 7"/></svg>
+        </button>
+      </div>
+      <div class="counter"><span id="pose">Pose 01</span><span class="dim"> / 28</span><span id="mini" aria-hidden="true"></span></div>
+      <label class="ghost"><input id="model" type="checkbox" checked>
+        <svg width="21" height="12" aria-hidden="true"><path d="M0 6H21" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"/></svg><span lang="fr">Tracé rigide</span><span lang="en">Rigid outline</span>
+      </label>
+    </figcaption>
+  </figure>
+  <div class="tools">
+    <div class="options" role="group" aria-label="Mouvement des curseurs">
+      <button data-mode="cos" type="button" aria-pressed="false">Référence</button>
+      <button data-mode="cam" type="button" aria-pressed="true">Mystère</button>
+      <button data-mode="lin" type="button" aria-pressed="false">Uniforme</button>
+    </div>
+    <div class="scrub">
+      <div class="headrow">
+        <label for="phase" id="phaseLabel">De la pose 01 à la pose 02</label>
+        <span id="percent" class="mono">0 %</span>
+      </div>
+      <div class="track"><input id="phase" type="range" min="0" max="200" value="0" step="1" aria-describedby="phaseHelp"></div>
+      <span class="sr" id="phaseHelp">Décalage entre deux prises de vue. Les flèches du clavier avancent de 0,5 pour cent.</span>
+      <button class="cta" type="button" id="half">
+        <svg width="24" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M2 4v12M22 4v12M2 10h20"/><circle cx="12" cy="10" r="4.4" fill="currentColor"/>
+        </svg>
+        <span id="halfText">Voir à mi-chemin</span>
+      </button>
+    </div>
+    <div class="reading" id="reading">
+      <div class="stat">
+        <div>
+          <div id="kind" class="tiny">Écart maximal</div>
+          <div id="measure">0,00 %</div>
+        </div>
+        <p id="verdict"></p>
+      </div>
+      <div class="metrics" id="metrics" role="list" aria-label="Longueur de chaque côté pour une référence de 100"></div>
+      <p class="basis"><span lang="fr">Longueurs des côtés · Le trait indique la référence 100.</span><span lang="en">Side lengths · The mark shows the reference length of 100.</span></p>
+    </div>
+    <div id="live" class="sr" role="status" aria-live="polite"></div>
+  </div>
+</div>
+<details class="explain" id="principe">
+  <summary><span lang="fr">Comment prendre la plaque en défaut&nbsp;?</span><span lang="en">How can you catch the plate changing shape?</span></summary>
+  <div class="notes" lang="fr">
+    <section>
+      <h2>1 · Changer l’instant</h2>
+      <p>Sur <strong>Mystère</strong>, avancez de pose en pose avec les flèches. Les sept points coïncident avec le tracé rigide. Passez ensuite à mi-chemin. Deux côtés raccourcissent, les cinq autres gardent leur longueur.</p>
+      <p>Les flèches conservent le décalage. La lecture dure un tour de 35 secondes. Vous pouvez la mettre en pause à tout instant.</p>
+    </section>
+    <section>
+      <h2>2 · Changer le mouvement</h2>
+      <p>À instant égal, passez à <strong>Référence</strong>. Chaque point suit son rail comme la projection d’un mouvement circulaire. Le centre du polygone tourne dans un sens, la figure tourne dans l’autre.</p>
+      <p>Avec <strong>Uniforme</strong>, chaque trajet d’un bout à l’autre se fait à vitesse constante. Le défaut apparaît même aux poses de contrôle.</p>
+    </section>
+    <section>
+      <h2>3 · Comprendre le piège</h2>
+      <p>Dans le mouvement mystère, tous les curseurs suivent la même loi décalée dans le temps. Entre deux poses, une partie est en avance et l’autre en retard. Les deux côtés à la jonction des groupes se contractent.</p>
+      <p>Aux 28 poses initiales, même la vitesse instantanée de chaque point est identique à celle du modèle. Le compteur compare les positions. Les longueurs sont arrondies. Ce dessin idéal ne simule aucune force.</p>
+    </section>
+  </div>
+  <div class="notes" lang="en">
+    <section>
+      <h2>1 · Shift the clock</h2>
+      <p>In <strong>Mystery</strong>, use the arrows to step through the frames. All seven points land on the rigid outline. Now look halfway in time. Two sides shrink and the other five keep their length.</p>
+      <p>The arrows keep your time offset. Press Play to watch one loop in 35 seconds. You can pause at any time.</p>
+    </section>
+    <section>
+      <h2>2 · Change the motion</h2>
+      <p>Keep the same time and switch to <strong>Reference</strong>. Each slider follows the projection of a circular motion. The centre of the polygon goes round one way while the polygon turns the other way.</p>
+      <p>In <strong>Uniform</strong>, each slider moves at constant speed between the ends of its track. The mismatch shows up even in the original frames.</p>
+    </section>
+    <section>
+      <h2>3 · Spot the trick</h2>
+      <p>In Mystery, the sliders all follow the same rule with different starting times. Between frames, one group runs ahead and the other lags behind. The two sides joining the groups shrink.</p>
+      <p>In the 28 original frames, even the instantaneous velocity of each point matches the model. The counter compares positions. Lengths are rounded. No forces are modelled.</p>
+    </section>
+  </div>
+</details>
+<footer class="foot"><span><span lang="fr">PliQuartz · Géométrie</span><span lang="en">PliQuartz · Geometry</span></span><span><span lang="fr">7 rails · 28 poses · 1 tour</span><span lang="en">7 tracks · 28 frames · 1 loop</span></span></footer>
+</main>
+</div>
+<noscript>Activez JavaScript pour déplacer les sept curseurs. Aucun accès au réseau n’est nécessaire. <span lang="en">Enable JavaScript to move the sliders. No network access is required.</span></noscript>
+<script id="geometrie">
+"use strict";
+// Les longueurs du calcul sont exprimées en demi-course. Aucun dessin interpolé.
+const plaque = (() => {
+  const N = 7, H = Math.PI / 14, L = Math.sin(2 * H), TOL = 1e-10;
+  const rails = Array.from({length:N}, (_, k) => {
+    const a = 2 * k * H;
+    return {a, x: Math.cos(a), y: Math.sin(a)};
+  });
+  function course(u, loi) {
+    const v = Math.abs(u % (2 * Math.PI));
+    const a = v > Math.PI ? 2 * Math.PI - v : v;
+    if (loi === "cos") return Math.cos(a);
+    if (loi === "lin") return 1 - 2 * a / Math.PI;
+    if (loi !== "cam") throw new Error("Mouvement inconnu");
+    const m = a <= Math.PI / 2 ? a : Math.PI - a;
+    const avance = 0.30 * H * Math.sin(14 * m) ** 2;
+    return (a <= Math.PI / 2 ? 1 : -1) * Math.cos(m + avance);
+  }
+  function points(t, loi) {
+    return rails.map(({a,x,y}) => {
+      const r = course(t-a, loi);
+      return [x*r, y*r];
+    });
+  }
+  // Construction du tracé rigide par translation et rotation d'un heptagone.
+  function modele(t) {
+    return rails.map(({a}) => [
+      (Math.cos(t) + Math.cos(2*a-t))/2,
+      (Math.sin(t) + Math.sin(2*a-t))/2
+    ]);
+  }
+  function distance(p,q) { return Math.hypot(p[0]-q[0], p[1]-q[1]); }
+  function mesurer(t, loi) {
+    const p = points(t,loi), ref = modele(t);
+    const ecarts = p.map((q,k) => distance(q,p[(k+1)%N])/L - 1);
+    const delta = Math.max(...p.map((q,k) => distance(q,ref[k])));
+    return {p,ref,ecarts,delta};
+  }
+  function conformes(decalage, loi) {
+    let total = 0;
+    for (let j=0;j<28;j++) {
+      if (mesurer((j+decalage)*H,loi).delta <= TOL) total++;
+    }
+    return total;
+  }
+  return {N,H,L,TOL,course,points,modele,mesurer,conformes};
+})();
+</script>
+<script>
+"use strict";
+(() => {
+  const $ = id => document.getElementById(id);
+  const {N,H,TOL,mesurer,conformes} = plaque;
+  const lettre = i => "ABCDEFG"[i%N];
+  const nom = i => lettre(i)+lettre(i+1);
+  const pos = i => String((i+28)%28+1).padStart(2,"0");
+  let anglais=false;
+  const choisir=(fr,en)=>anglais?en:fr;
+  const dec = (n,k=2) => n.toFixed(k).replace(".",choisir(",","."));
+  const unite = () => choisir(" %","%");
+  const xy = p => [192*p[0],-192*p[1]];
+  const trait = p => xy(p).join(",");
+  const tous = arr => arr.map(trait).join(" ");
+  const ns = $("plate").namespaceURI;
+  function svg(parent,type,attrs) {
+    const el = document.createElementNS(ns,type);
+    for (const [key,value] of Object.entries(attrs)) el.setAttribute(key,value);
+    parent.appendChild(el);
+    return el;
+  }
+  const cote=[],fantome=[],pieces=[],billes=[],valeurs=[];
+  for (let j=0;j<112;j++) {
+    const grand = j%4 === 0;
+    svg($("ticks"),"path",{
+      d:grand ? "M0 -216V-230" : "M0 -221V-226",
+      stroke:grand ? "#c3d6ba" : "#6a9391", "stroke-width":grand ? 1.75 : 1,
+      transform:"rotate("+360*j/112+")"
+    });
+  }
+  for (let k=0;k<N;k++) {
+    svg($("tracks"),"use",{href:"#rail",transform:"rotate("+(-180*k/N)+")"});
+    fantome.push(svg($("ghostpins"),"circle",{r:11.5}));
+    cote.push(svg($("sides"),"line",{}));
+    const g=svg($("studs"),"g",{});
+    svg(g,"circle",{r:16.2,cy:2.4,fill:"#001a20",opacity:".58"});
+    svg(g,"circle",{r:15.4,fill:"#20424a",stroke:"#bcd4bd","stroke-width":1});
+    billes.push(svg(g,"circle",{r:13,fill:"url(#stud)"}));
+    svg(g,"text",{y:5.2}).textContent=lettre(k);
+    pieces.push(g);
+    const col=document.createElement("div");
+    col.className="metric";
+    col.setAttribute("role","listitem");
+    const l=document.createElement("b"), gauge=document.createElement("i"), v=document.createElement("span");
+    l.textContent=nom(k);
+    gauge.setAttribute("aria-hidden","true");
+    col.append(l,gauge,v);
+    $("metrics").append(col);
+    valeurs.push({col,v});
+  }
+  let index=0, sous=0, loi="cam", lecture=false, origine=0, raf=0, dernier=0, debut;
+  const noms = {cos:"Référence",cam:"Mystère",lin:"Uniforme"};
+  function traduire(en) {
+    anglais=en;
+    document.documentElement.lang=en?"en":"fr";
+    document.title=choisir("Les 28 poses","28 frames")+" · PliQuartz";
+    const langue=$("langue");
+    langue.lang=choisir("en","fr");
+    langue.textContent=choisir("EN","FR");
+    langue.setAttribute("aria-label",choisir("Switch to English","Passer au français"));
+    $("plateTitle").textContent=choisir("Sept curseurs reliés sur des glissières droites","Seven linked sliders on straight tracks");
+    $("phaseHelp").textContent=choisir("Décalage entre deux prises de vue. Les flèches du clavier avancent de 0,5 pour cent.",
+      "Time offset between frames. Use the arrow keys to move in steps of 0.5 percent.");
+    for(const [id,fr,eng] of [["back","Pose précédente","Previous frame"],["next","Pose suivante","Next frame"]]){
+      $(id).title=choisir(fr,eng);
+      $(id).setAttribute("aria-label",$(id).title+choisir(", même décalage",", same time offset"));
+    }
+    document.querySelector(".options").setAttribute("aria-label",choisir("Mouvement des curseurs","Slider motion"));
+    $("metrics").setAttribute("aria-label",choisir("Longueur de chaque côté pour une référence de 100","Side lengths relative to a reference of 100"));
+    Object.assign(noms,en?{cos:"Reference",cam:"Mystery",lin:"Uniform"}:{cos:"Référence",cam:"Mystère",lin:"Uniforme"});
+    for(const b of document.querySelectorAll("[data-mode]")) b.textContent=noms[b.dataset.mode];
+    lectureUI(lecture);
+  }
+  function decrire(texte, annoncer) {
+    const description=$("plateDesc"), statut=$("live");
+    if (description.textContent!==texte) description.textContent=texte;
+    // Retirer une mesure dépassée sans annoncer les étapes d'un déplacement.
+    if (statut.textContent!==texte && (annoncer || statut.textContent)) {
+      statut.textContent=annoncer ? texte : "";
+    }
+  }
+  function rendre(annoncer=false) {
+    const f=sous/200, t=(index+f)*H, courant=(index+(sous===200?1:0))%28;
+    const {p,ref,ecarts,delta}=mesurer(t,loi);
+    const nk=conformes(f,loi);
+    const fort=ecarts.reduce((j,v,k) => Math.abs(v)>Math.abs(ecarts[j])+TOL ? k:j,0);
+    const diff=Math.abs(ecarts[fort])>TOL;
+    const variation=diff ? (ecarts[fort]<0?"−":"+")+dec(100*Math.abs(ecarts[fort]))+unite() : dec(0)+unite();
+    $("fill").setAttribute("points",tous(p));
+    $("shading").setAttribute("points",tous(p));
+    $("ideal").setAttribute("points",tous(ref));
+    $("template").style.display=$("model").checked && delta>TOL ? "" : "none";
+    $("hand").setAttribute("transform","rotate("+360*(index+f)/28+")");
+    for (let k=0;k<N;k++) {
+      const [x,y]=xy(p[k]),[u,v]=xy(p[(k+1)%N]), [a,b]=xy(ref[k]);
+      const change=Math.abs(ecarts[k])>TOL;
+      const ligne=cote[k];
+      ligne.setAttribute("x1",x); ligne.setAttribute("x2",u);
+      ligne.setAttribute("y1",y); ligne.setAttribute("y2",v);
+      ligne.setAttribute("stroke",change ? "#ffac68" : "#96f4d8");
+      ligne.setAttribute("stroke-width",change ? 5.8 : 3.7);
+      fantome[k].setAttribute("cx",a); fantome[k].setAttribute("cy",b);
+      pieces[k].setAttribute("transform","translate("+x+" "+y+")");
+      const special=diff && (k===fort || k===(fort+1)%N);
+      billes[k].setAttribute("fill",special ? "url(#brass)" : "url(#stud)");
+      const l=100*(1+ecarts[k]);
+      valeurs[k].v.textContent=dec(l);
+      valeurs[k].col.style.setProperty("--len",(100*l/110)+"%");
+      valeurs[k].col.classList.toggle("changed",change);
+    }
+    $("pose").textContent=choisir("Pose ","Frame ")+pos(courant);
+    $("phaseLabel").textContent=choisir("Temps entre les poses ","Time from frame ")+pos(index)+choisir(" et "," to ")+pos(index+1);
+    $("phase").value=String(sous);
+    $("phase").style.setProperty("--pct",sous/2+"%");
+    const pct=dec(sous/2,sous%2)+unite();
+    $("phase").setAttribute("aria-valuetext",pct+choisir(" du temps entre les poses "," of the time between frames ")+pos(index)+choisir(" et "," and ")+pos(index+1));
+    $("percent").textContent=pct;
+    $("halfText").textContent=sous===100 ? choisir("Revenir à la pose","Back to frame") : choisir("Voir à mi-chemin","See halfway");
+    $("reading").dataset.changed=diff?"yes":"no";
+    $("kind").textContent=diff ? choisir("Côté ","Side ")+lettre(fort)+"–"+lettre(fort+1)+choisir(" · écart"," · change") : choisir("Écart maximal","Largest change");
+    $("measure").textContent=variation;
+    $("mini").textContent=variation;
+    $("mini").classList.toggle("changed",diff);
+    let phrase;
+    if (anglais) {
+      if (loi==="cos") phrase="All 28 frames match the model at every time offset.";
+      else if (nk===28) phrase="All 28 frames match the rigid model. Try shifting the time.";
+      else phrase=(nk===0?"None of the 28 frames match":nk+" out of 28 frames match")
+        +(loi==="lin"?" the rigid outline in Uniform mode.":" the model at this offset.");
+    }
+    else if (loi==="cos") phrase="Les 28 images coïncident avec le modèle, quel que soit le décalage.";
+    else if (nk===28) phrase="Les 28 images coïncident avec le modèle rigide. Essayez un décalage.";
+    else {
+      const constat=nk===0 ? "Aucune des 28 images ne coïncide" : nk+" images sur 28 coïncident";
+      phrase=constat+(loi==="lin"?" avec le tracé rigide en mode Uniforme.":" avec le modèle à ce décalage.");
+    }
+    $("verdict").textContent=phrase;
+    if (!lecture) {
+      const texte=noms[loi]+choisir(", pose ",", frame ")+pos(index)+choisir(" vers "," to ")+pos(index+1)+", "+pct+". "
+        +$("kind").textContent+" "+variation+". "+phrase;
+      decrire(texte,annoncer);
+    }
+  }
+  function lectureUI(on) {
+    lecture=on;
+    const action=on?choisir("Mettre en pause","Pause"):choisir("Lire un tour","Play one loop");
+    $("play").setAttribute("aria-label",action);
+    $("play").title=action;
+    $("playIcon").setAttribute("d",on?"M4 3h4v14H4zM12 3h4v14h-4z":"M5 2.5v15L17 10Z");
+  }
+  function figer(annoncer=true) {
+    if (lecture) {
+      cancelAnimationFrame(raf);
+      raf=0;
+      lectureUI(false);
+    }
+    rendre(annoncer);
+  }
+  function pause() {
+    // Le lien puis l'ouverture du volet peuvent signaler le même arrêt.
+    if (lecture) figer();
+  }
+  function jouer(now) {
+    if (!lecture) return;
+    if (now-debut.temps >= 35000) {
+      index=debut.index;
+      sous=debut.sous;
+      pause();
+      return;
+    }
+    // 1,25 seconde par intervalle. Une pose réelle à chaque image calculée.
+    if (now-dernier>32) {
+      const etape=Math.floor((Math.max(now,debut.temps)-origine)*200/1250)%5600;
+      index=Math.floor(etape/200);
+      sous=etape%200;
+      dernier=now;
+      rendre();
+    }
+    raf=requestAnimationFrame(jouer);
+  }
+  $("play").addEventListener("click",() => {
+    if (lecture) { pause(); return; }
+    debut={temps:performance.now(),index,sous};
+    origine=debut.temps-(index*200+sous)*1250/200;
+    lectureUI(true);
+    decrire(noms[loi]+choisir(", lecture en cours. Mettez en pause pour connaître la pose et son écart.",", playing. Pause to hear the frame and its largest change."),false);
+    raf=requestAnimationFrame(jouer);
+  });
+  document.addEventListener("visibilitychange",()=>{if(document.hidden) pause();});
+  window.addEventListener("pagehide",pause);
+  for (const b of document.querySelectorAll("[data-mode]")) b.addEventListener("click",()=>{
+    loi=b.dataset.mode;
+    for(const c of document.querySelectorAll("[data-mode]")) c.setAttribute("aria-pressed",String(c===b));
+    figer();
+  });
+  for (const [id,pas] of [["next",1],["back",-1]]) $(id).addEventListener("click",()=>{
+    index=(index+pas+28)%28;
+    figer();
+  });
+  $("half").addEventListener("click",()=>{sous=sous===100?0:100;figer();});
+  $("phase").addEventListener("input",()=>{sous=$("phase").valueAsNumber;figer(false);});
+  $("phase").addEventListener("change",()=>{sous=$("phase").valueAsNumber;figer();});
+  $("model").addEventListener("change",()=>rendre());
+  $("proofLink").addEventListener("click",e=>{
+    e.preventDefault();
+    pause();
+    $("principe").open=true;
+    $("principe").querySelector("summary").focus();
+    $("principe").scrollIntoView({block:"start"});
+  });
+  $("principe").querySelector("summary").addEventListener("click",()=>{if (!$("principe").open) pause();});
+  $("principe").addEventListener("toggle",()=>{if ($("principe").open) pause();});
+  // Les liens vers une photo ouvrent toujours le défi avant la révélation.
+  function ouvrir() {
+    const lien=/^#(en|pose)(?:-(0[1-9]|1[0-9]|2[0-8]))?$/.exec(location.hash);
+    if (!lien && location.hash) return;
+    pause();
+    traduire(lien?.[1]==="en");
+    index=Number(lien?.[2]||1)-1;
+    sous=0;
+    loi="cam";
+    for(const b of document.querySelectorAll("[data-mode]")) b.setAttribute("aria-pressed",String(b.dataset.mode===loi));
+    $("principe").open=false;
+    rendre();
+  }
+  $("langue").addEventListener("click",()=>{
+    traduire(!anglais);
+    figer();
+    const lien=choisir("#pose-","#en-")+pos(index+(sous===200?1:0));
+    try { history.replaceState(null,"",lien); } catch { /* Certaines pages locales ont une adresse fixe. */ }
+  });
+  window.addEventListener("hashchange",ouvrir);
+  rendre();
+  ouvrir();
+})();
+</script>
+</body>
+</html>

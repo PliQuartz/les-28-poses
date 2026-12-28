@@ -2,7 +2,11 @@
 
 Sept points glissent sur sept rails. Chaque fois que l’un d’eux passe au centre ou en bout de course, on prend une photo. Sur les 28 images d’un tour, le polygone coïncide avec une plaque rigide. **Que se passe-t-il entre deux photos ?**
 
-[**Tenter le pari**](https://pliquartz.github.io/les-28-poses/#pose-10) · [**Try in English**](https://pliquartz.github.io/les-28-poses/#en-10) · [Deux feuilles A4](le-pari-des-deux-pointes.pdf) · [Télécharger le ZIP](https://github.com/PliQuartz/les-28-poses/releases/download/v1.0.0/les-28-poses-1.0.0.zip)
+[**Tenter le pari**](https://pliquartz.github.io/les-28-poses/#pose-10) · [**Try in English**](https://pliquartz.github.io/les-28-poses/#en-10) · [Deux feuilles A4](le-pari-des-deux-pointes.pdf) · [Télécharger le ZIP](https://github.com/PliQuartz/les-28-poses/releases/download/v1.0.1/les-28-poses-1.0.1.zip)
+
+**Retour à la page · 1.0.1.** Le temps, les sept longueurs et le verdict se recalent ensemble. Le navigateur peut retenir la paire de photos, le temps, le mouvement et la visibilité de la plaque dans l’entrée d’historique courante. Le lien partagé ouvre toujours la question de départ.
+
+**Returning to the page · 1.0.1.** Time, all seven lengths and the verdict now agree. Your browser may keep the frame pair, time offset, motion and template visibility in the current history entry. A shared link still opens the initial question.
 
 ## Le pari des deux pointes
 
@@ -48,9 +52,9 @@ Even the instantaneous velocities agree with the rigid model at all 28 original 
 
 ## Essayer hors ligne · Run offline
 
-Décompressez le [ZIP](https://github.com/PliQuartz/les-28-poses/releases/download/v1.0.0/les-28-poses-1.0.0.zip) et ouvrez `index.html`. Le fichier se suffit à lui-même. On commence à la pose 01. Neuf pressions sur la flèche à droite du bouton de lecture mènent à 10. La lecture dure un tour de 35 secondes. Au clavier, utilisez Tabulation puis les flèches sur le curseur.
+Décompressez le [ZIP](https://github.com/PliQuartz/les-28-poses/releases/download/v1.0.1/les-28-poses-1.0.1.zip) et ouvrez `index.html`. Le fichier se suffit à lui-même. On commence à la pose 01. Neuf pressions sur la flèche à droite du bouton de lecture mènent à 10. La lecture dure un tour de 35 secondes. Au clavier, utilisez Tabulation puis les flèches sur le curseur.
 
-Extract the [ZIP](https://github.com/PliQuartz/les-28-poses/releases/download/v1.0.0/les-28-poses-1.0.0.zip), open `index.html` and select **EN**. The page works on its own. Press Next nine times from frame 01 to reach 10. Play runs one 35-second loop. Tab to the slider and use the arrow keys to move in steps of 0.5%.
+Extract the [ZIP](https://github.com/PliQuartz/les-28-poses/releases/download/v1.0.1/les-28-poses-1.0.1.zip), open `index.html` and select **EN**. The page works on its own. Press Next nine times from frame 01 to reach 10. Play runs one 35-second loop. Tab to the slider and use the arrow keys to move in steps of 0.5%.
 
 ## Refaire la mesure · Reproduce the result
 

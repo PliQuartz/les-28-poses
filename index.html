@@ -244,7 +244,7 @@ header .actions{gap:16px}
         </button>
       </div>
       <div class="counter"><span id="pose">Pose 01</span><span class="dim"> / 28</span><span id="mini" aria-hidden="true"></span></div>
-      <label class="ghost"><input id="model" type="checkbox" checked>
+      <label class="ghost"><input id="model" autocomplete="off" type="checkbox" checked>
         <svg width="21" height="12" aria-hidden="true"><path d="M0 6H21" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"/></svg><span lang="fr">Tracé rigide</span><span lang="en">Rigid outline</span>
       </label>
     </figcaption>
@@ -260,7 +260,7 @@ header .actions{gap:16px}
         <label for="phase" id="phaseLabel">De la pose 01 à la pose 02</label>
         <span id="percent" class="mono">0 %</span>
       </div>
-      <div class="track"><input id="phase" type="range" min="0" max="200" value="0" step="1" aria-describedby="phaseHelp"></div>
+      <div class="track"><input id="phase" autocomplete="off" type="range" min="0" max="200" value="0" step="1" aria-describedby="phaseHelp"></div>
       <span class="sr" id="phaseHelp">Décalage entre deux prises de vue. Les flèches du clavier avancent de 0,5 pour cent.</span>
       <button class="cta" type="button" id="half">
         <svg width="24" height="20" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
@@ -531,6 +531,7 @@ const plaque = (() => {
       lectureUI(false);
     }
     rendre(annoncer);
+    if (annoncer) retenir();
   }
   function pause() {
     // Le lien puis l'ouverture du volet peuvent signaler le même arrêt.
@@ -563,7 +564,12 @@ const plaque = (() => {
     raf=requestAnimationFrame(jouer);
   });
   document.addEventListener("visibilitychange",()=>{if(document.hidden) pause();});
-  window.addEventListener("pagehide",pause);
+  // Mémoriser aussi à la fin d’un geste. À la sortie l’entrée peut déjà être figée.
+  function choix() { return {poses:{index,sous,loi,modele:$("model").checked}}; }
+  function retenir() {
+    try { history.replaceState(choix(),""); } catch { /* Historique local en lecture seule. */ }
+  }
+  window.addEventListener("pagehide",()=>{pause();retenir();});
   for (const b of document.querySelectorAll("[data-mode]")) b.addEventListener("click",()=>{
     loi=b.dataset.mode;
     for(const c of document.querySelectorAll("[data-mode]")) c.setAttribute("aria-pressed",String(c===b));
@@ -576,7 +582,7 @@ const plaque = (() => {
   $("half").addEventListener("click",()=>{sous=sous===100?0:100;figer();});
   $("phase").addEventListener("input",()=>{sous=$("phase").valueAsNumber;figer(false);});
   $("phase").addEventListener("change",()=>{sous=$("phase").valueAsNumber;figer();});
-  $("model").addEventListener("change",()=>rendre());
+  $("model").addEventListener("change",()=>{rendre();retenir();});
   $("proofLink").addEventListener("click",e=>{
     e.preventDefault();
     pause();
@@ -587,14 +593,20 @@ const plaque = (() => {
   $("principe").querySelector("summary").addEventListener("click",()=>{if (!$("principe").open) pause();});
   $("principe").addEventListener("toggle",()=>{if ($("principe").open) pause();});
   // Les liens vers une photo ouvrent toujours le défi avant la révélation.
-  function ouvrir() {
+  function ouvrir(p) {
     const lien=/^#(en|pose)(?:-(0[1-9]|1[0-9]|2[0-8]))?$/.exec(location.hash);
     if (!lien && location.hash) return;
-    pause();
+    // Le fragment a déjà changé. Ne jamais y inscrire le mouvement précédent.
+    if (lecture) figer(false);
     traduire(lien?.[1]==="en");
-    index=Number(lien?.[2]||1)-1;
-    sous=0;
-    loi="cam";
+    // À 100 %, le fragment peut nommer la photo suivante. Garder la paire.
+    const reprise=p && Number.isInteger(p.index) && p.index>=0 && p.index<28
+      && Number.isInteger(p.sous) && p.sous>=0 && p.sous<=200
+      && ["cam","cos","lin"].includes(p.loi) && typeof p.modele==="boolean";
+    index=reprise?p.index:Number(lien?.[2]||1)-1;
+    sous=reprise?p.sous:0;
+    loi=reprise?p.loi:"cam";
+    $("model").checked=reprise?p.modele:true;
     for(const b of document.querySelectorAll("[data-mode]")) b.setAttribute("aria-pressed",String(b.dataset.mode===loi));
     $("principe").open=false;
     rendre();
@@ -603,9 +615,23 @@ const plaque = (() => {
     traduire(!anglais);
     figer();
     const lien=choisir("#pose-","#en-")+pos(index+(sous===200?1:0));
-    try { history.replaceState(null,"",lien); } catch { /* Certaines pages locales ont une adresse fixe. */ }
+    try { history.replaceState(choix(),"",lien); } catch { /* Certaines pages locales ont une adresse fixe. */ }
   });
-  window.addEventListener("hashchange",ouvrir);
+  window.addEventListener("popstate",event=>{
+    if (event.state?.poses) ouvrir(event.state.poses);
+  });
+  window.addEventListener("hashchange",()=>{
+    if (!history.state?.poses) ouvrir();
+  });
+  window.addEventListener("pageshow",event=>{
+    if (event.persisted) return;
+    if (performance.getEntriesByType("navigation")[0]?.type==="back_forward") {
+      ouvrir(history.state?.poses);
+    } else {
+      // Actualiser ou partager une adresse ouvre le défi initial.
+      retenir();
+    }
+  });
   rendre();
   ouvrir();
 })();
